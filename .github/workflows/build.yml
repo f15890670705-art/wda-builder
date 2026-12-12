@@ -31,7 +31,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-15-intel
+    runs-on: macos-15
     steps:
       - name: Checkout
         env:
@@ -76,6 +76,8 @@ jobs:
         with:
           path: ThirdParty/opencv
           key: opencv-ios-4.8.0-src${{ github.event.inputs.src_ref || 'main' }}
+          restore-keys: |
+            opencv-ios-4.8.0-src
 
       - name: Build OpenCV 4.7.0 (if not cached)
         if: steps.cache-opencv.outputs.cache-hit != 'true'
@@ -95,6 +97,8 @@ jobs:
         with:
           path: ThirdParty/ncnn
           key: ncnn-ios-20250916-src${{ github.event.inputs.src_ref || 'main' }}
+          restore-keys: |
+            ncnn-ios-20250916-src
 
       - name: Build ncnn (if not cached)
         if: steps.cache-ncnn.outputs.cache-hit != 'true'
@@ -116,6 +120,8 @@ jobs:
             ThirdParty/tesseract
             ThirdParty/leptonica
           key: tesseract-ios-5.5.0-lept-1.85.0-src${{ github.event.inputs.src_ref || 'main' }}
+          restore-keys: |
+            tesseract-ios-5.5.0-lept-1.85.0-src
 
       - name: Build tesseract 5.5.0 + leptonica 1.85.0 (if not cached)
         if: steps.cache-tesseract.outputs.cache-hit != 'true'
